@@ -126,6 +126,37 @@ footer a{color:var(--gold)}
   .song-list{grid-template-columns:1fr 1fr;max-width:900px}
   section{padding:4.2rem 0}
 }
+
+/* What's Inside examples */
+.feature{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.feature:hover{transform:translateY(-3px);border-color:var(--gold-deep);box-shadow:0 10px 24px rgba(23,39,42,.14)}
+.feature-example{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;padding:.85rem 0 0;color:var(--teal);font-size:.88rem;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer}
+.feature-example::after{content:"";position:absolute;inset:0;border-radius:10px;cursor:pointer}
+.feature-example span:first-child{text-decoration:underline;text-decoration-color:var(--gold-deep);text-underline-offset:.25em}
+.feature:hover .feature-example,.feature-example:focus-visible{color:var(--storm)}
+.feature-example:focus-visible{outline:none}
+.feature-example:focus-visible::after{outline:3px solid var(--teal);outline-offset:4px}
+
+.lightbox{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:3.6rem 1rem 1rem;border:0;background:rgba(15,28,31,.88);color:var(--cream);overflow:hidden}
+.lightbox[open]{display:flex;align-items:center;justify-content:center}
+.lightbox::backdrop{background:rgba(15,28,31,.4)}
+.lightbox figure{display:flex;flex-direction:column;align-items:center;gap:.7rem;margin:0;max-width:100%;max-height:100%;min-height:0}
+.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 8.5rem);max-height:calc(100dvh - 8.5rem);object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.lightbox figcaption{flex:0 0 auto;max-width:min(720px,100%);text-align:center;font-size:.95rem;font-weight:700;line-height:1.4;color:var(--cream)}
+.lightbox-close{position:absolute;top:.7rem;right:max(.7rem,env(safe-area-inset-right));z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(247,236,206,.6);border-radius:50%;background:var(--storm);color:var(--cream);font-family:Arial,sans-serif;font-size:30px;line-height:1;cursor:pointer}
+.lightbox-close:hover,.lightbox-close:focus-visible{background:var(--gold);color:var(--storm-deep)}
+.lightbox-close:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+html.lightbox-open{overflow:hidden}
+@media (max-width:759px){
+  .lightbox{padding:3.4rem .5rem max(.6rem,env(safe-area-inset-bottom))}
+  .lightbox figure{gap:.5rem}
+  .lightbox img{max-height:calc(100vh - 8.5rem);max-height:calc(100dvh - 8.5rem)}
+  .lightbox figcaption{font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .feature{transition:none}
+  .feature:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -177,13 +208,13 @@ footer a{color:var(--gold)}
     <p class="lead">Each day you’ll read the story, sit with a verse from God’s Word, pray, color, journal, and sing along with one of my worship songs.</p>
     <p class="lead turn">You don’t have to have it all together. Just come as you are, and watch what God does.</p>
     <ul class="features">
-      <li class="feature"><h3>30 Days of Bible Stories</h3><p>Each with a “But God” turning point.</p></li>
-      <li class="feature"><h3>Scripture from the NASB 1995</h3><p>Verses from the New American Standard Bible (NASB 1995).</p></li>
-      <li class="feature"><h3>Devotional &amp; Prayer Starter</h3><p>A short devotional and prayer starter for each day.</p></li>
-      <li class="feature"><h3>Mandala Coloring</h3><p>A mandala coloring page for each day.</p></li>
-      <li class="feature"><h3>Reflect &amp; Journal</h3><p>Reflect &amp; Journal pages with room to write.</p></li>
-      <li class="feature"><h3>Puzzles</h3><p>Word search, verse fill-in, crossword, and word scramble, with an answer key.</p></li>
-      <li class="feature"><h3>Sing Along Songs</h3><p>Sing Along QR codes to worship songs from Grace in the Glitch.</p></li>
+      <li class="feature"><h3 id="inside-title-1">30 Days of Bible Stories</h3><p>Each with a “But God” turning point.</p><a class="feature-example" href="images/bible-story-day01-p009.jpg" id="inside-example-1" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-1 inside-cue-1" data-caption="Day 1: Noah — But God Remembered (page 9)" data-alt="Day 1 page telling the story of Noah and highlighting the turning point, But God remembered Noah."><span id="inside-cue-1">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
+      <li class="feature"><h3 id="inside-title-2">Scripture from the NASB 1995</h3><p>Verses from the New American Standard Bible (NASB 1995).</p><a class="feature-example" href="images/scripture-day13-p057.jpg" id="inside-example-2" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-2 inside-cue-2" data-caption="Scripture — Ephesians 6:16 (NASB 1995), page 57" data-alt="Day 13 page with the Scripture from Ephesians 6:16 (NASB 1995) highlighted at the top."><span id="inside-cue-2">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
+      <li class="feature"><h3 id="inside-title-3">Devotional &amp; Prayer Starter</h3><p>A short devotional and prayer starter for each day.</p><a class="feature-example" href="images/devotional-prayer-day17-p073.jpg" id="inside-example-3" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-3 inside-cue-3" data-caption="Day 17: Devotional and prayer starter (page 73)" data-alt="Day 17 devotional about anxious thoughts, with a prayer starter at the bottom."><span id="inside-cue-3">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
+      <li class="feature"><h3 id="inside-title-4">Mandala Coloring</h3><p>A mandala coloring page for each day.</p><a class="feature-example" href="images/mandala-coloring-day05-p024.jpg" id="inside-example-4" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-4 inside-cue-4" data-caption="Day 5: Joseph — Mandala coloring page (page 24)" data-alt="Day 5 coloring page featuring a mandala and the verse about Joseph, Genesis 50:20 (NASB 1995)."><span id="inside-cue-4">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
+      <li class="feature"><h3 id="inside-title-5">Reflect &amp; Journal</h3><p>Reflect &amp; Journal pages with room to write.</p><a class="feature-example" href="images/reflect-journal-day01-p010.jpg" id="inside-example-5" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-5 inside-cue-5" data-caption="Day 1: Reflect &amp; Journal (page 10)" data-alt="Day 1 Reflect and Journal page with three reflection questions and lined writing space."><span id="inside-cue-5">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
+      <li class="feature"><h3 id="inside-title-6">Puzzles</h3><p>Word search, verse fill-in, crossword, and word scramble, with an answer key.</p><a class="feature-example" href="images/crossword-day13-p059.jpg" id="inside-example-6" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-6 inside-cue-6" data-caption="Day 13: Crossword puzzle (page 59)" data-alt="Day 13 crossword puzzle with across and down clues."><span id="inside-cue-6">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
+      <li class="feature"><h3 id="inside-title-7">Sing Along Songs</h3><p>Sing Along QR codes to worship songs from Grace in the Glitch.</p><a class="feature-example" href="images/sing-along-day29-p121.jpg" id="inside-example-7" aria-haspopup="dialog" aria-controls="inside-lightbox" aria-labelledby="inside-title-7 inside-cue-7" data-caption="Day 29: Sing Along QR code for “It is Written” (page 121)" data-alt="Day 29 page with a Sing Along QR code in the bottom right corner for the worship song It is Written."><span id="inside-cue-7">See an example</span> <span aria-hidden="true">&#8594;</span></a></li>
     </ul>
     <p class="note">The mandala coloring pages, lined journal pages, puzzles, and answer key are in the paperback edition.</p>
     <blockquote class="verse">&ldquo;For nothing will be impossible with God.&rdquo;<cite>Luke 1:37 (NASB 1995)</cite></blockquote>
@@ -270,6 +301,70 @@ footer a{color:var(--gold)}
         a.innerHTML = '<span class="fmt">' + el.querySelector(".fmt").textContent + '</span><span class="soon">Buy on Amazon</span>';
         el.replaceWith(a);
       });
+    });
+  })();
+</script>
+
+<dialog class="lightbox" id="inside-lightbox" aria-labelledby="inside-lightbox-caption">
+  <button class="lightbox-close" type="button" aria-label="Close example" autofocus><span aria-hidden="true">&times;</span></button>
+  <figure>
+    <img id="inside-lightbox-image" width="927" height="1200" alt="">
+    <figcaption id="inside-lightbox-caption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  (function () {
+    var dialog = document.getElementById("inside-lightbox");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    var image = document.getElementById("inside-lightbox-image");
+    var caption = document.getElementById("inside-lightbox-caption");
+    var closeButton = dialog.querySelector(".lightbox-close");
+    var trigger = null;
+    var pressedOutside = false;
+
+    document.querySelectorAll(".feature-example").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        image.src = link.getAttribute("href");
+        image.alt = link.getAttribute("data-alt");
+        caption.textContent = link.getAttribute("data-caption");
+        dialog.showModal();
+        document.documentElement.classList.add("lightbox-open");
+        closeButton.focus();
+      });
+    });
+
+    function close() {
+      if (dialog.open) dialog.close();
+    }
+    function isOutside(target) {
+      return target === dialog || target === dialog.querySelector("figure");
+    }
+    closeButton.addEventListener("click", close);
+    dialog.addEventListener("pointerdown", function (event) {
+      pressedOutside = isOutside(event.target);
+    });
+    dialog.addEventListener("click", function (event) {
+      if (pressedOutside && isOutside(event.target)) close();
+      pressedOutside = false;
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    });
+    dialog.addEventListener("close", function () {
+      if (dialog.open) return;
+      document.documentElement.classList.remove("lightbox-open");
+      if (trigger) trigger.focus({preventScroll:true});
+      image.removeAttribute("src");
     });
   })();
 </script>
